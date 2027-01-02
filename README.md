@@ -1,154 +1,153 @@
-# Анализ факторов, влияющих на продажи и эффективность товаров на Wildberries
+# What drives sales and product performance on Wildberries
 
-Итоговый проект курса «Аналитика данных» (DA 11).
-**Автор:** Валиев Бексултан Нурланбекович
+[Русская версия](README.ru.md)
 
-Бренд одежды **MENIKI** (школьная форма и детская одежда) продаёт на Wildberries. Цель проекта — найти,
-где магазин теряет выручку и рекламный бюджет, и решить, что исправить в первую очередь.
+Final project of the Data Analytics course (DA 11).
+**Author:** Beksultan Valiev
 
-**Главный вывод:** основные потери не в трафике, а после заказа. Почти половина заказов не выкупается,
-товары с лучшим выкупом закончились, а часть рекламы обходится слишком дорого.
+The clothing brand **MENIKI** (school uniforms and children's clothing) sells on Wildberries, a large online marketplace. The goal of the project is to find where the store loses revenue and ad budget, and to decide what to fix first.
 
-## Ключевые показатели за год (12.11.2025 – 12.11.2026)
+**Main conclusion:** the biggest losses come after the order, not from a lack of traffic. Almost half of the ordered items are never purchased, the products with the best purchase rate are out of stock, and some of the ads cost too much.
 
-| Показатель | Значение |
+> On Wildberries, customers can refuse an ordered item at pickup. The **purchase rate** is the share of ordered items that customers keep and pay for.
+
+## Key metrics for the year (12 Nov 2025 – 12 Nov 2026)
+
+| Metric | Value |
 | --- | --- |
-| Переходы в карточки | 1 193 151 |
-| Заказы | 58 009 шт |
-| Выкупы | 30 769 шт |
-| Процент выкупа | 54,7% |
-| Выручка (выкуплено на сумму) | 44,5 млн сом |
-| Отменено на сумму | 39,5 млн сом |
-| План выручки на 2027 год | 47,7 млн сом (+7,2%) |
+| Product page visits | 1,193,151 |
+| Items ordered | 58,009 |
+| Items purchased | 30,769 |
+| Purchase rate | 54.7% |
+| Revenue (value of purchased items) | KGS 44.5M |
+| Value of cancelled items | KGS 39.5M |
+| Revenue plan for 2027 | KGS 47.7M (+7.2%) |
 
-## Данные
+KGS is the Kyrgyzstani som.
 
-| Источник | Отчёт | Период | Объём |
+## Data
+
+| Source | Report | Period | Size |
 | --- | --- | --- | --- |
-| Личный кабинет продавца WB | Воронка продаж | 12.11.2025 – 12.11.2026 | 31 товар |
-| Личный кабинет продавца WB | Статистика продаж: товар × размер × склад | 12.11.2025 – 12.11.2026 | 437 строк |
-| Личный кабинет продавца WB | Статистика рекламных кампаний | 13.10.2026 – 12.11.2026 | 37 кампаний |
-| MPStats | Бренд MENIKI: продажи по месяцам и по дням | дек 2024 – ноя 2026 | 24 месяца |
+| Wildberries seller account | Sales funnel | 12 Nov 2025 – 12 Nov 2026 | 31 products |
+| Wildberries seller account | Sales statistics: product × size × warehouse | 12 Nov 2025 – 12 Nov 2026 | 437 rows |
+| Wildberries seller account | Ad campaign statistics | 13 Oct 2026 – 12 Nov 2026 | 37 campaigns |
+| MPStats | MENIKI brand: monthly and daily sales | Dec 2024 – Nov 2026 | 24 months |
 
-- Данные реальные, выгружены из кабинета продавца с разрешения компании. Суммы кабинета — в сомах (KGS).
-- В отчётах кабинета нет разбивки по месяцам, поэтому для сезонности использован MPStats.
-  MPStats оценивает продажи по изменению остатков (суммы в рублях), и за сопоставимый период его заказы
-  на 20% выше кабинета. Поэтому из MPStats берётся только **форма сезона** — доля каждого месяца
-  в годовых заказах, а суммы с данными кабинета не складываются.
+- The data is real and was exported from the seller account with the company's permission. Seller account amounts are in KGS.
+- The seller account reports have no monthly breakdown, so MPStats was used for seasonality. MPStats estimates sales from changes in stock (amounts in rubles), and for the same period it shows 20% more orders than the seller account. Only the **shape of the season**, meaning each month's share of annual orders, is taken from MPStats. Its amounts are never added to the seller account data.
 
-## Инструменты
+## Tools
 
-- **Python 3**: pandas, numpy, openpyxl, Jupyter — очистка, объединение, новые признаки, проверки, статистика
-- **SQL (PostgreSQL 16)**: таблицы и 12 аналитических запросов, результаты сверены с Python
-- **Power BI Desktop**: модель данных, 37 мер DAX, дашборд из 7 страниц
-- **MPStats**: помесячные продажи бренда для сезонности
+- **Python 3**: pandas, numpy, openpyxl, Jupyter for cleaning, merging, new features, checks and statistics
+- **SQL (PostgreSQL 16)**: tables and 12 analytical queries, with results checked against Python
+- **Power BI Desktop**: data model, 37 DAX measures, 7-page dashboard
+- **MPStats**: the brand's monthly sales for seasonality
 
-## Структура репозитория
+## Repository structure
 
 ```
 DA11_Wildberries_Project/
-├── Raw_Data/                       исходные выгрузки WB и MPStats
+├── Raw_Data/                       original Wildberries and MPStats exports
 ├── Python/
-│   ├── 01_data_validation.ipynb    структура и качество отчёта «Воронка продаж»
-│   ├── 02_data_processing.ipynb    очистка трёх отчётов WB, новые признаки, выгрузка для Power BI
-│   ├── 03_analysis.ipynb           инсайты и проверка гипотез H1–H3
-│   └── 04_seasonality_plan.ipynb   сезонность по MPStats и план продаж на 2027 год
+│   ├── 01_data_validation.ipynb    structure and quality of the sales funnel report
+│   ├── 02_data_processing.ipynb    cleaning of three reports, new features, export for Power BI
+│   ├── 03_analysis.ipynb           insights and tests of hypotheses H1–H3
+│   └── 04_seasonality_plan.ipynb   seasonality from MPStats and the 2027 sales plan
 ├── SQL/
-│   ├── 01_create_tables.sql        схема wb, таблицы и загрузка CSV
-│   └── 02_analysis_queries.sql     12 аналитических запросов
+│   ├── 01_create_tables.sql        wb schema, tables and CSV loading
+│   └── 02_analysis_queries.sql     12 analytical queries
 ├── Processed_Data/
-│   ├── WB_dashboard_data.xlsx      таблицы для Power BI: Товары, Продажи_размеры, Реклама, Справочник
-│   ├── products.csv, sales_sizes.csv, ads.csv   те же таблицы для SQL
-│   ├── WB_season_plan.xlsx         сезонность, индекс по месяцам, план 2027, допущения
-│   └── WB_itog.xlsx                таблица итогов для страницы «Итог»
-├── images/                         скриншоты страниц дашборда
+│   ├── WB_dashboard_data.xlsx      tables for Power BI: products, sizes, ads, glossary
+│   ├── products.csv, sales_sizes.csv, ads.csv   the same tables for SQL
+│   ├── WB_season_plan.xlsx         seasonality, monthly index, 2027 plan, assumptions
+│   └── WB_itog.xlsx                summary table for the "Summary" page
+├── images/                         dashboard screenshots
 ├── Power_BI/
-│   └── Wildberries_MENIKI.pbix     дашборд
+│   └── Wildberries_MENIKI.pbix     dashboard
 └── Final_Report/
-    └── Презентация_Wildberries_MENIKI.pptx
+    └── Презентация_Wildberries_MENIKI.pptx   presentation
 ```
 
-## Как воспроизвести
+The notebooks, dashboard and presentation are in Russian.
 
-1. Установите библиотеки:
+## How to reproduce
+
+1. Install the libraries:
    ```
    pip install pandas numpy openpyxl jupyter
    ```
-2. Запустите ноутбуки из папки `Python` по порядку: 01 → 02 → 03 → 04.
-   Они сами находят папку `Raw_Data` и сохраняют результаты в `Processed_Data`.
-3. SQL (необязательно). Из корня проекта:
+2. Run the notebooks in the `Python` folder in order: 01 → 02 → 03 → 04.
+   They find the `Raw_Data` folder themselves and save the results to `Processed_Data`.
+3. SQL (optional). From the project root:
    ```
-   psql -d <имя_базы> -f SQL/01_create_tables.sql
-   psql -d <имя_базы> -f SQL/02_analysis_queries.sql
+   psql -d <database_name> -f SQL/01_create_tables.sql
+   psql -d <database_name> -f SQL/02_analysis_queries.sql
    ```
-   В pgAdmin команда `\copy` не работает: CSV загружаются через Import/Export (csv, Header: Yes, UTF8).
-4. Откройте `Power_BI/Wildberries_MENIKI.pbix` в Power BI Desktop. Если пути к файлам отличаются,
-   укажите новые: Главная → Преобразовать данные → Параметры источника данных.
+   The `\copy` command does not work in pgAdmin: load the CSV files through Import/Export (csv, Header: Yes, UTF8).
+4. Open `Power_BI/Wildberries_MENIKI.pbix` in Power BI Desktop. If your file paths differ,
+   set the new ones: Home → Transform data → Data source settings.
 
-## Методика
+## Method
 
-- **Процент выкупа** = выкуплено ÷ (выкуплено + отменено) — так считает Wildberries. Расчёты сверены
-  с отчётами WB: расхождение не больше 1 п.п., два отчёта сходятся по заказам с точностью до 1,5%.
-- **Гипотезы** (уровень значимости 0,05):
-  - **H1.** Взрослое поло выкупают хуже детского — z-тест для двух долей: 44% против 55%, p < 0,001. Подтверждена.
-  - **H2.** Чем дороже товар, тем ниже конверсия в корзину — корреляция Спирмена с перестановочным тестом: r = −0,58, p < 0,001. Подтверждена.
-  - **H3.** Покупатели с WB Клубом выкупают чаще — 58,4% против 54,1%. Подтверждена, но клубных заказов всего 14%.
-- **Индекс сезонности** = заказы месяца ÷ средние заказы за месяц в сезонном году (декабрь – ноябрь).
-  Берётся среднее по двум сезонным годам.
-- **План на 2027 год** = годовая база из кабинета WB, распределённая по месяцам по долям сезона,
-  плюс эффекты двух рекомендаций: вернуть закончившиеся товары (+2,54 млн сом) и поднять выкуп
-  взрослого поло до 49,7% (+0,66 млн сом). Все допущения вынесены на лист «Допущения».
+- **Purchase rate** = purchased ÷ (purchased + cancelled), the formula Wildberries uses. The calculations were checked against the Wildberries reports: the difference is at most 1 percentage point, and the two reports agree on orders to within 1.5%.
+- **Hypotheses** (significance level 0.05):
+  - **H1.** Adult polo shirts have a lower purchase rate than children's. Two-proportion z-test: 44% versus 55%, p < 0.001. Confirmed.
+  - **H2.** The more expensive the product, the lower its add-to-cart rate. Spearman correlation with a permutation test: r = −0.58, p < 0.001. Confirmed.
+  - **H3.** WB Club members (the Wildberries loyalty program) purchase more of what they order: 58.4% versus 54.1%. Confirmed, but only 14% of orders come from club members.
+- **Seasonality index** = orders in the month ÷ average monthly orders in the seasonal year (December to November), averaged over two seasonal years.
+- **The 2027 plan** = the annual base from the seller account, spread across months by seasonal share, plus the effects of two recommendations: restocking sold-out products (+KGS 2.54M) and raising the purchase rate of adult polo shirts to 49.7% (+KGS 0.66M). All assumptions are listed on the assumptions sheet.
 
-## Дашборд Power BI
+## Power BI dashboard
 
-| Страница | Что показывает |
+| Page | What it shows |
 | --- | --- |
-| Обзор | Шесть ключевых показателей, воронка «переходы → корзины → заказы → выкупы», выручка и выкуп по предметам |
-| Товары и выкуп | Выкуп по линейкам и аудитории, доли трафика и заказов, конверсия в корзину |
-| Размеры и склады | Заказы и остатки по размерам, распределение заказов и остатков по складам |
-| Реклама | Стоимость заказа, кликабельность и конверсия по типу ставки, цвету и кампаниям |
-| Сезонность | Заказы по месяцам за два сезона, индекс сезонности, средняя цена заказанной вещи |
-| План продаж | План на 2027 год по месяцам, из чего складывается рост, план заказов для склада, допущения |
-| Итог | Цель анализа, главная мысль, таблица «вопрос → вывод → действие → эффект» |
+| Overview | Six key metrics, the visits → carts → orders → purchases funnel, revenue and purchase rate by product type |
+| Products and purchase rate | Purchase rate by product line and audience, shares of traffic and orders, add-to-cart rate |
+| Sizes and warehouses | Orders and stock by size, distribution of orders and stock across warehouses |
+| Advertising | Cost per order, click-through rate and conversion by bid type, color and campaign |
+| Seasonality | Monthly orders for two seasons, seasonality index, average price of an ordered item |
+| Sales plan | Monthly plan for 2027, sources of growth, order plan for the warehouse, assumptions |
+| Summary | Goal of the analysis, main conclusion, "question → finding → action → effect" table |
 
-Фильтры: предмет, аудитория, артикул продавца, размер, сезонный год.
+Filters: product type, audience, seller SKU, size, seasonal year.
 
-### Скриншоты
+### Screenshots
 
-**Обзор**
-![Обзор](images/01_overview.png)
+**Overview**
+![Overview](images/01_overview.png)
 
-**Товары и выкуп**
-![Товары и выкуп](images/02_products.png)
+**Products and purchase rate**
+![Products and purchase rate](images/02_products.png)
 
-**Размеры и склады**
-![Размеры и склады](images/03_sizes_warehouses.png)
+**Sizes and warehouses**
+![Sizes and warehouses](images/03_sizes_warehouses.png)
 
-**Реклама**
-![Реклама](images/04_ads.png)
+**Advertising**
+![Advertising](images/04_ads.png)
 
-## Ключевые выводы
+## Key findings
 
-1. **Зависимость от одного товара.** Поло — 88% заказов и 82% выручки. Школьная форма — сезонный товар, это риск.
-2. **Почти половина заказов не выкупается.** Выкуп 54,7%, отменено товаров на 39,5 млн сом — почти столько же, сколько выручка.
-3. **Взрослое поло выкупают хуже детского:** 44% против 55%, разница значима.
-4. **Спортивные костюмы — аномалия:** 14,7% переходов, но только 2,7% заказов. Конверсия в корзину втрое ниже средней, цена около 5 000 сом.
-5. **Закончились товары с лучшим выкупом** (71%) — около 212 тыс. сом выручки в месяц. 80% заказов уходят со складов WB, а 70% остатков лежат на своём складе.
-6. **Реклама:** заказ из рекламы стоит в среднем 179 сом. Единая ставка вдвое дороже ручной; 7 кампаний потратили 10% бюджета и дали 2% заказов.
-7. **Сезонность:** пик — август, в 3,3 раза больше обычного месяца; июль – сентябрь дают больше половины годовых заказов. В 2025/26 заказов на 12% меньше, чем в 2024/25, но средняя цена выросла почти в полтора раза, и выручка выросла на 29%.
+1. **Dependence on one product.** Polo shirts make up 88% of orders and 82% of revenue. School uniforms are seasonal, which makes this a risk.
+2. **Almost half of the ordered items are never purchased.** The purchase rate is 54.7%, and cancelled items are worth KGS 39.5M, almost as much as revenue.
+3. **Adult polo shirts have a lower purchase rate than children's:** 44% versus 55%, a statistically significant difference.
+4. **Tracksuits are an anomaly:** 14.7% of visits but only 2.7% of orders. Their add-to-cart rate is a third of the average, at a price of about KGS 5,000.
+5. **The products with the best purchase rate (71%) are out of stock**, which costs about KGS 212,000 in revenue a month. 80% of orders ship from Wildberries warehouses, while 70% of the stock is in the seller's own warehouse.
+6. **Advertising:** an order from ads costs KGS 179 on average. Campaigns with a unified bid cost twice as much per order as those with manual bids; 7 campaigns spent 10% of the budget and brought in 2% of orders.
+7. **Seasonality:** the peak is August, with 3.3 times the orders of an average month. July to September bring in more than half of annual orders. In 2025/26 there were 12% fewer orders than in 2024/25, but the average price rose almost one and a half times and revenue grew by 29%.
 
-## Рекомендации
+## Recommendations
 
-| Что сделать | Ожидаемый эффект |
+| What to do | Expected effect |
 | --- | --- |
-| Проверить размерную сетку и таблицу размеров взрослого поло | +0,66 млн сом в год при выкупе 49,7% |
-| Пересмотреть цену и карточку спортивных костюмов | Конверсия в корзину ближе к средней (11,7%) |
-| Дозаказать закончившиеся товары и перевезти остатки на склады WB до конца июня | ≈ 212 тыс. сом выручки в месяц |
-| Отключить рекламные кампании, где заказ дороже 500 сом | ≈ 49 тыс. сом экономии в месяц |
+| Check the sizing and the size chart of adult polo shirts | +KGS 0.66M a year at a purchase rate of 49.7% |
+| Review the price and product page of tracksuits | Add-to-cart rate closer to the average (11.7%) |
+| Reorder sold-out products and move stock to Wildberries warehouses by the end of June | ≈ KGS 212,000 in revenue a month |
+| Turn off ad campaigns where an order costs more than KGS 500 | ≈ KGS 49,000 saved a month |
 
-## Ограничения
+## Limitations
 
-- Годовые отчёты WB содержат одну строку на товар, поэтому помесячная динамика взята из MPStats — это оценка.
-- Статистика рекламы охватывает один месяц (13.10 – 12.11.2026).
-- Остатки — снимок на 12.11.2026, вне школьного сезона.
-- Эффекты рекомендаций — оценки при явных допущениях, а не прогноз с доверительным интервалом.
+- The annual Wildberries reports have one row per product, so monthly trends come from MPStats and are estimates.
+- Ad statistics cover one month (13 Oct – 12 Nov 2026).
+- Stock is a snapshot from 12 Nov 2026, outside the school season.
+- The effects of the recommendations are estimates based on stated assumptions, not a forecast with a confidence interval.
